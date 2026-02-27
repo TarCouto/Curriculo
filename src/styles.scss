@@ -1,0 +1,38 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+  color: #1a1a1a;
+  background-color: #e8e8e8;
+  line-height: 1.5;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+a {
+  color: #1b365d;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #c8a415;
+  }
+}
+
+@media print {
+  body {
+    background-color: #fff;
+  }
+}

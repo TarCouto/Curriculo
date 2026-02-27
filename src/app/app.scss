@@ -1,0 +1,255 @@
+$color-primary: #1b365d;
+$color-accent: #c8a415;
+$color-border: #c8a415;
+$color-text: #2d2d2d;
+$color-text-light: #555555;
+$color-bg: #ffffff;
+
+$font-serif: 'Cormorant Garamond', 'Georgia', serif;
+$font-sans: 'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+
+$page-max-width: 800px;
+$page-padding: 48px 56px;
+
+.resume {
+  max-width: $page-max-width;
+  margin: 0 auto;
+  background: $color-bg;
+  padding: $page-padding;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
+
+  @media print {
+    box-shadow: none;
+    padding: 32px 40px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 600px) {
+    padding: 32px 24px;
+  }
+}
+
+// ============ HEADER ============
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+
+  &__name {
+    font-family: $font-serif;
+    font-size: 2.6rem;
+    font-weight: 400;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: $color-primary;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: 1.15rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: $color-text-light;
+    margin-bottom: 12px;
+  }
+
+  &__divider {
+    width: 120px;
+    height: 1px;
+    background-color: $color-text-light;
+    margin: 0 auto 12px;
+  }
+
+  &__location {
+    font-size: 0.85rem;
+    color: $color-text-light;
+    margin-bottom: 4px;
+  }
+
+  &__links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: $color-primary;
+      text-decoration: underline;
+    }
+
+    .separator {
+      color: $color-text-light;
+      font-size: 0.85rem;
+      user-select: none;
+    }
+  }
+}
+
+// ============ SECTIONS ============
+.section {
+  margin-bottom: 24px;
+
+  &__title {
+    font-family: $font-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: $color-primary;
+    border-bottom: 2px solid $color-accent;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  &__text {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: $color-text;
+    text-align: justify;
+  }
+}
+
+// ============ SKILLS ============
+.skills {
+  &__row {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: $color-text;
+  }
+
+  &__label {
+    font-weight: 600;
+    color: $color-primary;
+  }
+}
+
+// ============ EXPERIENCE ============
+.experience {
+  margin-bottom: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 16px;
+
+    @media (max-width: 600px) {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+
+  &__role {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $color-primary;
+    text-decoration: underline;
+  }
+
+  &__company {
+    font-size: 0.85rem;
+    color: $color-text-light;
+  }
+
+  &__period {
+    font-size: 0.85rem;
+    color: $color-text-light;
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  &__list {
+    padding-left: 20px;
+    list-style-type: disc;
+
+    li {
+      font-size: 0.85rem;
+      line-height: 1.6;
+      color: $color-text;
+      margin-bottom: 4px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+// ============ EDUCATION ============
+.education {
+  &__degree {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  &__school {
+    font-size: 0.85rem;
+    color: $color-text-light;
+  }
+}
+
+// ============ LANGUAGES ============
+.languages {
+  p {
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: $color-text;
+  }
+}
+
+// ============ ADDITIONAL ============
+.additional {
+  padding-left: 20px;
+  list-style-type: disc;
+
+  li {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: $color-text;
+    margin-bottom: 4px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ============ FOOTER ============
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+  font-size: 0.8rem;
+  color: $color-text-light;
+}
+
+// ============ PRINT STYLES ============
+@media print {
+  .resume {
+    font-size: 11pt;
+  }
+
+  .header__name {
+    font-size: 24pt;
+  }
+
+  .section__title {
+    font-size: 12pt;
+  }
+
+  .experience,
+  .education,
+  .section {
+    break-inside: avoid;
+  }
+}
